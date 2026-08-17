@@ -1,8 +1,10 @@
 # Writing Voice Profile
 
-This file captures observations about your writing style — across Slack, Jira, and short-form team updates — to help maintain consistency across drafts and communications written on your behalf.
+This file captures observations about your writing style, to help maintain consistency across drafts and communications written on your behalf.
 
 The Baseline section holds the raw samples (the data). The Observations sections distill recurring patterns. When in doubt about a choice, prefer to imitate a specific Baseline sample rather than re-derive from principles.
+
+**On provenance.** These samples happen to come from Slack and Jira, January–May 2026 — that's just where the written record was. The voice they show is not Slack-specific or Jira-specific; it's the same voice used everywhere. Do not treat "this came from Slack" as a reason to apply a rule only to Slack. What legitimately changes between an article, sales copy, and a status update is the *style* — storytelling, structure, length — and that lives in `SKILL.md` under "Style by format", not here.
 
 ## Baseline
 
@@ -65,7 +67,7 @@ i don't share them in a team environment because they're not relevant, but you c
 
 ## Observations
 
-Based on samples from Slack and Jira (January–May 2026).
+Distilled from the Baseline samples above. These describe the voice, which does not vary by medium.
 
 ### Tone
 - Direct but not harsh — gets to the point without being abrasive
@@ -84,15 +86,17 @@ Based on samples from Slack and Jira (January–May 2026).
 - **Project retros / updates**: Problem-first framing — list the issues users could feel ("questions were sometimes disappearing", "the same prompt would get a clear answer one time and a generic or wrong reply the next"). Then "So it's fixed, roughly in that order:" as the pivot. Each fix is a one-word headline followed by a sentence of plain explanation. Close with a concrete metric ("89% → 100%") and a follow-up loop ("flag it in-thread").
 - **Standups / status updates**: Numbered with "1/", "2/", "3/" — not "1.". A short "why?" line under any item that isn't self-explanatory. Optional "BONUS:" line at the end for the unofficial / playful item. Always end with blockers / questions explicitly ("no blockers / no questions :call_me_hand:").
 - **Disagreement / sensitive feedback**: Open with a curiosity-frame and explicit reassurance ("this comes from a place of curiosity… so please don't take it the wrong way"). Quote the other person's statement, then respond underneath. Acknowledge own contribution to the problem ("this is my mistake for not knowing how to explain it"). Distinguish fact from feeling ("is this a fact or a feeling?"). Close humbly ("it's not a good reason, but i hope it explains why things have been slow").
-- **In docs**: Clear navigation upfront ("Why are you here?"), scannable sections, TL;DRs, checklists
-- **In Slack**: Short paragraphs (often one sentence each), numbered lists, em-dashes for asides, single blank lines between thoughts
-- **In Jira**: Narrative context first, then what happened, then next steps
-- Uses horizontal rules (`---`) to separate logical sections in long messages
+- **Docs / RFCs**: Clear navigation upfront ("Why are you here?"), scannable sections, TL;DRs, checklists
+- **Articles / posts**: Storytelling — open on a concrete moment or a surprising number, let the narrative carry the argument, takeaway lands at the end
+- **Marketing / sales copy**: Benefit stated plainly, limitations owned, reasoning explained; no superlative without a number behind it
+- Short paragraphs everywhere — often one sentence each, single blank lines between thoughts
+- Narrative context first, then what happened, then next steps
+- Uses horizontal rules (`---`) to separate logical sections in long pieces
 - Favors bullet points over prose for technical content
 
 ### Word Choices
-- Lowercase "i" in casual contexts (Slack, sometimes Jira)
-- Em-dashes (—) for parenthetical thoughts, not parentheses
+- Capital "I" by default. The samples below show lowercase "i" because they're casual team chat — it's an optional informal marker there, not a rule, and never appears in articles, copy, docs or PRs
+- Em-dashes (—) for parenthetical thoughts. Parentheses are also fine — don't mechanically convert between them
 - Ellipsis (…) for trailing thoughts or light irony
 - "alright" not "all right"
 - "doable" as a practical assessment
@@ -111,7 +115,7 @@ Based on samples from Slack and Jira (January–May 2026).
 - Avoids jargon when plain words work
 - Concrete metrics over adjectives — "89% → 100%" beats "much better"
 
-### Emoji vocabulary (Slack)
+### Emoji vocabulary (informal team messages only)
 - :wave: greeting and farewell — bookends announcements
 - :slightly_smiling_face: light warmth in mid-message or after questions
 - :ok_hand: / :call_me_hand: optimistic close on status updates
@@ -154,5 +158,5 @@ Based on samples from Slack and Jira (January–May 2026).
 - Corporate-speak phrases — "problem-solving muscles", "proactively engage", "conversely", "operational lifecycle", "consistently advocating for a user-centric perspective", "combining high-quality technical delivery with systemic improvements", "bridging the gap between...", "serving as a trusted interviewer across the full technical loop", "raise our technical and cultural bar"
 - Fake enthusiasm or aggressive sales tone
 - Promising outcomes without evidence — claims about quality must come with a measurement loop or be marked as a hunch
-- Capital "I" in casual Slack (use lowercase "i")
-- Parentheses for asides where em-dashes would work
+- Forcing lowercase "i" outside casual team chat — it reads as affectation in an article, in copy, or in anything a stranger will read
+- Mechanically rewriting parentheses into em-dashes — both are his; substantive asides stay intact either way

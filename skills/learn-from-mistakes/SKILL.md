@@ -13,9 +13,9 @@ Turn a session's mistakes into durable, scope-routed feedback memory so the mode
 - Whenever the user references "mistakes", "things to fix", "don't do that again" in a review-the-session sense
 
 **Not for:**
-- Saving arbitrary notes — use `remember` instead
-- Documenting *solutions* to problems — use `compound-engineering:ce-compound`
-- Searching past sessions — use `compound-engineering:ce-sessions`
+- Saving arbitrary notes — write a native memory file directly, same directory and format as below, with `type: user`, `project`, or `reference` instead of `feedback`
+- Documenting *solutions* to problems — those belong in the repo (code comments, CLAUDE.md, an ADR), not in memory
+- Searching past sessions — grep the session JSONLs under `~/.claude/projects/<encoded-cwd>/` directly
 
 ## Core Pipeline
 
@@ -62,28 +62,34 @@ Identify source → Detect signals → Draft candidates → Review per-lesson �
    Process candidates one at a time, in order. Never persist a candidate without explicit confirmation (either via the batch affordance or the per-lesson `Keep`).
 
 5. **Persist routed by scope**
-   - **Global** → `~/.claude/projects/-Users-pcil-projects/memory/feedback_<topic>.md` + index entry in `MEMORY.md` (this path is constant — it is the user's primary memory directory, not derived from the current cwd)
+   - **Global** → `~/.claude/projects/-Users-davydeh-projects/memory/feedback_<topic>.md` + index entry in `MEMORY.md` (this path is constant — it is the user's primary memory directory, not derived from the current cwd)
    - **Project** → `<project-root>/.claude/memory/learnings.md` (append entry)
 
    Project root resolution:
    1. Run `git rev-parse --show-toplevel`.
-   2. If it succeeds AND the result is not the umbrella projects directory (`/Users/pcil/projects` or any path that contains many subprojects), use that as project root.
+   2. If it succeeds AND the result is not the umbrella projects directory (`/Users/davydeh/projects` or any path that contains many subprojects), use that as project root.
    3. If it fails (not in a git repo) OR resolves to the umbrella dir, do NOT silently fall back. Instead, ask the user via `AskUserQuestion`:
       - `Promote to global` — persist as global instead
       - `Pick project` — user provides an absolute path
       - `Drop` — discard the candidate
-   4. Never write `learnings.md` to `/Users/pcil/projects` itself. That dir contains many subprojects and a learnings file there would leak across all of them.
+   4. Never write `learnings.md` to `/Users/davydeh/projects` itself. That dir contains many subprojects and a learnings file there would leak across all of them.
 
 ## Output Formats
 
 ### Global feedback file
-Path: `~/.claude/projects/-Users-pcil-projects/memory/feedback_<short-topic>.md`
+Path: `~/.claude/projects/-Users-davydeh-projects/memory/feedback_<short-topic>.md`
+
+Match the frontmatter of the memory files already in that directory — `type` sits under
+`metadata`, and `name` is a kebab-case slug, not a sentence-case title:
 
 ```markdown
 ---
-name: <Short title in sentence case>
-description: <One-line description used to decide relevance in future conversations>
-type: feedback
+name: <kebab-case-slug>
+description: "<One-line description used to decide relevance in future conversations>"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: <current session id, if known>
 ---
 
 <Rule — one sentence, imperative.>
@@ -93,13 +99,20 @@ type: feedback
 **How to apply:** <When and where this guidance kicks in.>
 ```
 
-Then append to `~/.claude/projects/-Users-pcil-projects/memory/MEMORY.md` under the **## Feedback** section, at the end of the existing list:
+Link related memories with `[[their-name-slug]]` in the body — matching the other memory's
+`name:` value. A link to a memory that doesn't exist yet is fine; it marks something worth
+writing later.
+
+Then append to `~/.claude/projects/-Users-davydeh-projects/memory/MEMORY.md`. That file is a
+flat bullet list under a single `# Memory Index` heading — it has no per-type sections, so do
+not create one:
 
 ```markdown
 - [<Short title>](feedback_<short-topic>.md) — <one-line hook, ≤150 chars>
 ```
 
-If the **## Feedback** section doesn't exist, create it as the last section in MEMORY.md (after any existing sections). Do not reorder existing entries — append only. MEMORY.md is a chronological-ish index, not alphabetical.
+Do not reorder existing entries — append only. MEMORY.md is a chronological-ish index, not
+alphabetical.
 
 ### Project learnings file
 Path: `<project-root>/.claude/memory/learnings.md`
@@ -131,7 +144,7 @@ Use the `currentDate` value from the in-context system reminder (e.g. `Today's d
 ## Dedup Check
 
 Before drafting candidates, read:
-- `~/.claude/projects/-Users-pcil-projects/memory/MEMORY.md` (already in context for Claude Code)
+- `~/.claude/projects/-Users-davydeh-projects/memory/MEMORY.md` (already in context for Claude Code)
 - `<project-root>/.claude/memory/learnings.md` if it exists
 
 For each candidate, if it duplicates or contradicts an existing entry, flag it during review:
@@ -163,9 +176,9 @@ Use `AskUserQuestion` for the dedup decision.
 
 ## Encoded cwd reference (for retrospective mode only)
 
-When the user invokes retrospective mode without a specific path, list session JSONLs from `~/.claude/projects/<encoded-cwd>/`. The encoding is: full absolute path with `/` → `-` (a leading `/` becomes a leading `-`). Example: `/Users/pcil/projects/design-system` → `-Users-pcil-projects-design-system`.
+When the user invokes retrospective mode without a specific path, list session JSONLs from `~/.claude/projects/<encoded-cwd>/`. The encoding is: full absolute path with `/` → `-` (a leading `/` becomes a leading `-`). Example: `/Users/davydeh/projects/design-system` → `-Users-davydeh-projects-design-system`.
 
-This encoding is ONLY for picking session JSONL files. It is NOT used for global memory persistence — global memory always lives at the constant path `~/.claude/projects/-Users-pcil-projects/memory/` regardless of where the session was held.
+This encoding is ONLY for picking session JSONL files. It is NOT used for global memory persistence — global memory always lives at the constant path `~/.claude/projects/-Users-davydeh-projects/memory/` regardless of where the session was held.
 
 ## Confirmation
 
