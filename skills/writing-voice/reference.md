@@ -88,7 +88,6 @@ Distilled from the Baseline samples above. These describe the voice, which does 
 - **Disagreement / sensitive feedback**: Open with a curiosity-frame and explicit reassurance ("this comes from a place of curiosity… so please don't take it the wrong way"). Quote the other person's statement, then respond underneath. Acknowledge own contribution to the problem ("this is my mistake for not knowing how to explain it"). Distinguish fact from feeling ("is this a fact or a feeling?"). Close humbly ("it's not a good reason, but i hope it explains why things have been slow").
 - **Docs / RFCs**: Clear navigation upfront ("Why are you here?"), scannable sections, TL;DRs, checklists
 - **Articles / posts**: Storytelling — open on a concrete moment or a surprising number, let the narrative carry the argument, takeaway lands at the end
-- **Marketing / sales copy**: Benefit stated plainly, limitations owned, reasoning explained; no superlative without a number behind it
 - Short paragraphs everywhere — often one sentence each, single blank lines between thoughts
 - Narrative context first, then what happened, then next steps
 - Uses horizontal rules (`---`) to separate logical sections in long pieces
