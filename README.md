@@ -20,6 +20,7 @@ The script symlinks each file into `~/.claude/`. Existing files are backed up wi
 - `memory/general.md` — General persistent notes.
 - `agents/chrome-devtools-frontend-tester.md` — Frontend tester driving Chrome via the chrome-devtools MCP.
 - `skills/` — `bootstrap` (scaffold a new Atlas + Pandora app end-to-end), `content-review`, `editorial`, `learn-from-mistakes`, `pandora`, `remember`, `writing-voice`.
+- `templates/writing-voice/` — Shareable version of the `writing-voice` skill with the personal parts replaced by slots. Kept outside `skills/` so `install.sh` skips it.
 
 ## What's intentionally not here
 
