@@ -1,5 +1,7 @@
 # Global Claude Code Guidelines
 
+When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
+
 ## Writing Voice & Tone
 
 When writing content—sales copy, articles, and more—first check if a specialized skill exists (like `copywriting`or `copy-editing`) and use it.
@@ -36,7 +38,6 @@ After completing any big task, end with a "Let me take more off your plate" sect
 
 - **Keep It Simple Stupid:** Match complexity to request, a simple ask = simple response.
 - **Use what you have**: If you've already fetched data (diff, file contents), use it. Don't launch agents to re-fetch the same information.
-- **Be concise**: When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
 
 ## Pre-completion checklist (before claiming work done)
 
