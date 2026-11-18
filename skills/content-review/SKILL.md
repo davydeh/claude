@@ -21,17 +21,13 @@ Use this skill when the user says:
 
 Detect input type and fetch content appropriately:
 
-1. **URL provided** → Use WebFetch (or Atlassian MCP for Confluence URLs)
+1. **URL provided** → Use WebFetch
 2. **File path provided** → Use Read tool
 3. **Text pasted inline** → Analyze directly from the message
 4. **Ambiguous source** → Ask user to clarify
 
-### Confluence Detection
-
-If the URL contains `atlassian.net/wiki` or looks like a Confluence page:
-1. Use `mcp__atlassian__getAccessibleAtlassianResources` to get the cloudId
-2. Extract the page ID from the URL
-3. Use `mcp__atlassian__getConfluencePage` with `contentFormat: "markdown"`
+If a URL sits behind auth (Confluence, Notion, a private doc) WebFetch will fail — say so and
+ask the user to paste the content instead. Don't guess at the contents from the URL slug.
 
 ## Output Structure
 
@@ -107,8 +103,8 @@ User: critique this [followed by pasted text]
 User: what did they miss in ~/docs/proposal.md
 → Read the file, then analyze
 
-User: find the blind spots in this Confluence page https://company.atlassian.net/wiki/spaces/ENG/pages/123456789
-→ Use Atlassian MCP to fetch, then analyze
+User: find the blind spots in this Confluence page https://company.atlassian.net/wiki/...
+→ WebFetch will fail on an authed page; ask for the content pasted in
 ```
 
 ## Voice
